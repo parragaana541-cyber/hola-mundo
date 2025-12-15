@@ -1,0 +1,143 @@
+from py_compile import main
+
+
+def ingresar_temperatura(dia_semana):
+    """Solicita al usuario ingresar la temperatura para un dia especifico."""
+    while True:
+        try:
+            temperatura =float(input(f"ingrese la temperatura para el día {dia_semana}:(en °C): "))
+            if -50 <= temperatura <= 60:
+                return temperatura
+            else:
+                print("Temperatura fuera de rango. Por favor ingrese una temperatura entre -50°C y 60°C.")
+        except ValueError:
+            print("Entrada inválida. Por favor ingrese un número válido.")
+            def ingresar_temperaturas_semanales():
+                """Recolecta las temperaturas diarias para una semana completa"""
+                dia_semana = ["Lunes", "Martes", "Miercoles","Jueves","Viernes","Sábado", "Domingo"]
+        temperaturas=[]
+        print ("/n===Ingreso de tempetraturassemanales===/n")
+    for dia in dia_semana:
+     temperatura =ingresar_temperatura(dia)
+    temperaturas .append(temperatura)
+    return temperaturas, dia_semana 
+
+def calcular_promedio_semana1(temperaturas):
+    """Calcula el promedio de las temperaturas para la semana"""
+    if not temperaturas:
+        return 0
+    
+        suma = 0
+        for temp in temperatura:
+         suma += temp
+
+        promedio = suma /len(temperaturas)
+        return promedio
+
+def encontrar_temperatura_extrema(temperaturas, dia_semana,tipo="maxima"):
+    """Encuentra la temperatura maxima o minima de la semana"""
+    if not temperaturas:
+        return 0
+    
+    if tipo =="maxima":
+        extremo = temperaturas[0]
+        for temp in temperaturas:
+            if temp > extremo:
+                extremo =temp
+            else:
+                extremo= temperaturas[0]
+                for temp in temperaturas:
+                    if temp < extremo:
+                        extremo = temp
+                        return extremo
+                    
+                    def mostrar_resumen_semana1(temperaturas,dia_semana):
+                        """Muestra un resumen detallado de las temperaturas semanales"""
+                        if not temperaturas:
+                            print("No hay datos para mostrar")
+                            return
+                        promedio = calcular_promedio_semana1(temperaturas)
+                        maxima = encontrar_temperatura_extrema(temperaturas, "maxima")
+                        minima = encontrar_temperatura_extrema(temperaturas, "minima")
+
+                        print("/n" + "="*50)
+                        print("Resumen semanal de temperaturas")
+                        print("="*50)
+
+                        for i in range (len(dia_semana)):
+                            print("-"*50)
+
+                            print(f"/ntemperatura promedio semanal: {promedio:.2f}°c")
+                            print(f"temperatura maxima: {maxima:.2f}°c")
+                            print(f"temperatura minima: {minima:.2f}°c")
+
+                            print("/nInterpretacion del promedio semanal:")
+                            if promedio < 10:
+                             print(" -> semana fria")
+                            if promedio < 20:
+                                print(" -> semana templada")
+                            elif promedio <30:
+                                print(" -> semana calida")
+                            else:
+                                print(" -> semana calurosa")
+
+                                def mostrar_menú():
+                                    """Muestra el menú principal de la aplicación """
+                                    print ("/n" + "="*50)
+                                print ("Analisis de temperaturas semanales")
+                                print ("="*50)
+                                print ("1 Ingrear temperaturas para la semana")
+                                print("2 Mostrar resumensemanal")
+                                print("3 Salir")
+
+                                def main():
+                                    """Función principal que coordine el flujo del programa"""
+                                    temperaturas=[]
+                                    dia_semana= ["Lunes", "Martes", "Miercoles", "Jueves", "Viernes","Sabado", "Domingo"]
+                                    while True:
+                                        mostrar_menú()
+
+                                        opcion = input("/nSeleccione una opción(1-3): ")
+                                        if opcion =="1":
+                                         temperaturas, dia_semana= ingresar_temperaturas_semanales() # type: ignore
+                                        print("/n¡Temperaturas registradas exitosamente!")
+
+                                        if opcion=="2":
+                                         if not temperaturas:
+                                          print("/nError :Primero debe ingresar las temperaturas semanales")
+                                    print("Por favor, seleccione la opcion 1 para ingresar datos")
+                                            
+                                mostrar_resumen_semana1(temperaturas, dia_semana)
+                                if opcion =="3":
+                                          print("/n¡Gracias por usar el sistema de analisis de temperaturas!")
+                            print("Hasta luego")
+                            break
+                        else:
+                          print("/nOpcion invalida. Por favor,seleccione una opcion 1,2,3.")
+if __name__=="__main__":
+    main()
+
+
+
+
+
+
+                            
+
+                                   
+
+
+                                                             
+
+
+
+
+                                
+
+
+                
+                        
+
+                                            
+
+
